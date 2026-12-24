@@ -350,7 +350,7 @@ export function DashboardPage() {
 
   return (
     <div
-      className="min-h-screen flex bg-[var(--bg-canvas)] text-[var(--text-ink)] relative"
+      className="min-h-screen w-full max-w-full overflow-x-hidden flex bg-[var(--bg-canvas)] text-[var(--text-ink)] relative"
       onDragEnter={handleWindowDragEnter}
       onDragLeave={handleWindowDragLeave}
       onDragOver={handleWindowDragOver}
@@ -619,8 +619,8 @@ export function DashboardPage() {
           ) : (
             <>
               {/* Breadcrumbs + Filter Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center flex-wrap gap-1.5 text-sm">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 w-full min-w-0">
+                <div className="flex items-center flex-wrap gap-1.5 text-sm min-w-0">
                   {view === 'vault' ? (
                     <>
                       <button
@@ -667,8 +667,8 @@ export function DashboardPage() {
                 </div>
 
                 {view !== 'trash' && (
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <div className="flex items-center gap-1 overflow-x-auto">
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
                       {CATEGORY_FILTERS.map((cat) => (
                         <button
                           key={cat.id}
@@ -729,7 +729,7 @@ export function DashboardPage() {
       {/* Floating Upload Queue Drawer */}
       {uploads.length > 0 && (
         <div
-          className="fixed bottom-5 left-5 z-40 w-80 rounded-2xl surface-card overflow-hidden animate-modal-in"
+          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:bottom-5 sm:left-5 sm:w-80 z-40 rounded-2xl surface-card overflow-hidden animate-modal-in"
           style={{ boxShadow: 'var(--shadow-modal)' }}
         >
           <div className="px-4 py-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex items-center justify-between text-xs font-bold">
