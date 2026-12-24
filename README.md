@@ -5,6 +5,9 @@
     <strong>A full-stack MERN + AWS S3 cloud storage workspace for uploading, organizing, previewing, and sharing files across devices.</strong>
   </p>
   <p>
+    <a href="https://stratavault-cloud-storage.onrender.com"><strong>Live Demo: https://stratavault-cloud-storage.onrender.com</strong></a>
+  </p>
+  <p>
     <img src="https://img.shields.io/badge/Stack-MERN-2F6F5E?style=flat-square" alt="MERN Stack" />
     <img src="https://img.shields.io/badge/Storage-AWS%20S3%20(ap--south--1)-D95D39?style=flat-square" alt="AWS S3" />
     <img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%20%2B%20Tailwind%20v4-4355B9?style=flat-square" alt="React Vite Tailwind" />
