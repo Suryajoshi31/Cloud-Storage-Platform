@@ -205,4 +205,17 @@ router.get('/activity', protect, async (req, res) => {
   }
 });
 
+// DELETE /api/auth/activity — Clear current user's activity history
+router.delete('/activity', protect, async (req, res) => {
+  try {
+    const result = await ActivityLog.deleteMany({ user: req.user._id });
+    return res.json({
+      message: 'Activity history cleared',
+      deletedCount: result.deletedCount || 0,
+    });
+  } catch (error) {
+    return res.status(500).json({ message: 'Failed to clear activity history' });
+  }
+});
+
 export default router;

@@ -8,7 +8,11 @@ export async function connectDB() {
 
   mongoose.set('strictQuery', true);
 
+  // Default to 'stratavault' if the connection URI doesn't include a database path
+  const hasDbInUri = /mongodb(?:\+srv)?:\/\/[^/]+\/[^?]+/.test(uri);
+
   await mongoose.connect(uri, {
+    ...(hasDbInUri ? {} : { dbName: process.env.MONGODB_DB_NAME || 'stratavault' }),
     serverSelectionTimeoutMS: 10000,
   });
 
